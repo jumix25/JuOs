@@ -81,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
       cursorGlow.style.top = `${event.clientY}px`;
     }, { passive: true });
 
-    document.querySelectorAll(".feature-card, .edition-card").forEach((card) => {
+    document.querySelectorAll(".card, .edition").forEach((card) => {
       card.addEventListener("pointermove", (event) => {
         const rect = card.getBoundingClientRect();
         card.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
@@ -89,17 +89,19 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
-    const stage = document.querySelector(".product-stage");
+    const stage = document.querySelector(".hero");
     const windowMockup = document.querySelector(".os-window");
-    stage.addEventListener("pointermove", (event) => {
-      const rect = stage.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
-      windowMockup.style.transform = `rotateX(${2 - y * 3}deg) rotateY(${x * 3}deg)`;
-    });
-    stage.addEventListener("pointerleave", () => {
-      windowMockup.style.transform = "rotateX(2deg) rotateY(0deg)";
-    });
+    if (stage && windowMockup) {
+      stage.addEventListener("pointermove", (event) => {
+        const rect = stage.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        windowMockup.style.transform = `rotateX(${2 - y * 3}deg) rotateY(${x * 3}deg)`;
+      });
+      stage.addEventListener("pointerleave", () => {
+        windowMockup.style.transform = "rotateX(2deg) rotateY(0deg)";
+      });
+    }
   }
 
   window.addEventListener("resize", () => {
