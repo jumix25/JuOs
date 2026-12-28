@@ -16,31 +16,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add("visible");
       observer.unobserve(entry.target);
-      const counter = entry.target.querySelector("[data-count]");
-      if (counter && !reduceMotion) animateCounter(counter);
     });
   }, { threshold: 0.14, rootMargin: "0px 0px -50px" });
 
-  if (reduceMotion) {
-    document.querySelectorAll("[data-count]").forEach((element) => {
-      element.textContent = Number(element.dataset.count).toFixed(1);
-    });
-  }
-
   document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
-
-  function animateCounter(element) {
-    const target = Number(element.dataset.count);
-    const duration = 1300;
-    const start = performance.now();
-    function update(now) {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      element.textContent = (target * eased).toFixed(1);
-      if (progress < 1) requestAnimationFrame(update);
-    }
-    requestAnimationFrame(update);
-  }
 
   function closeMenu() {
     menuToggle.classList.remove("active");
