@@ -21,6 +21,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }, { threshold: 0.14, rootMargin: "0px 0px -50px" });
 
+  if (reduceMotion) {
+    document.querySelectorAll("[data-count]").forEach((element) => {
+      element.textContent = Number(element.dataset.count).toFixed(1);
+    });
+  }
+
   document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
 
   function animateCounter(element) {
